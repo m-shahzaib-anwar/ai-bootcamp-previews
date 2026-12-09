@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STORYFRAME Academy — AI Video Bootcamp (V2 MOCK)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF5EC; --paper2:#F3EBDB; --ink:#16130E; --muted:#6B6252;
+    --accent:#E8490F; --accent-dark:#C53A08; --gold:#D9A441; --line:#16130E;
+    --card:#FFFDF8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.55}
+  .serif{font-family:'Fraunces',Georgia,'Times New Roman',serif}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+  /* ── Masthead ─────────────────────────── */
+  .topline{background:var(--ink);color:var(--paper);text-align:center;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px}
+  .topline b{color:var(--gold)}
+  header.mast{border-bottom:3px solid var(--line)}
+  .mast-in{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 0 16px;gap:20px;flex-wrap:wrap}
+  .brand{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:34px;letter-spacing:-.01em;line-height:1}
+  .brand span{color:var(--accent)}
+  .brand small{display:block;font-family:'Inter',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+  nav.main{display:flex;gap:26px;font-size:13.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  nav.main a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+  nav.main a:hover{border-color:var(--accent);color:var(--accent)}
+  .dateline{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
+
+  /* ── Layout with sticky rail ──────────── */
+  .layout{display:grid;grid-template-columns:1fr 300px;gap:44px;align-items:start}
+  @media(max-width:960px){.layout{grid-template-columns:1fr}.rail{display:none}}
+  .rail{position:sticky;top:22px}
+  .rail-card{background:var(--ink);color:var(--paper);padding:26px 24px;border-radius:4px}
+  .rail-card .k{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .rail-price{font-family:'Fraunces',Georgia,serif;font-size:44px;font-weight:900;line-height:1.05;margin:10px 0 2px}
+  .rail-price s{font-size:20px;color:#A79C86;font-weight:500}
+  .rail-card ul{list-style:none;margin:14px 0 18px;font-size:13.5px}
+  .rail-card li{padding:6px 0;border-bottom:1px dashed #4a4436}
+  .rail-card li:last-child{border-bottom:none}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:14px 26px;border-radius:3px;letter-spacing:.02em;transition:.15s}
+  .btn:hover{background:var(--accent-dark)}
+  .btn.block{display:block;text-align:center}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .rail-note{font-size:12px;color:#A79C86;margin-top:12px;text-align:center}
+  .rail-free{margin-top:16px;background:var(--card);border:2px solid var(--ink);padding:20px;border-radius:4px}
+  .rail-free h4{font-family:'Fraunces',Georgia,serif;font-size:19px;margin-bottom:6px}
+  .rail-free p{font-size:13px;color:var(--muted);margin-bottom:12px}
+
+  /* ── Hero ─────────────────────────────── */
+  .kicker{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:6px 12px;margin:38px 0 18px}
+  h1.hero{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(42px,6.2vw,76px);line-height:.98;letter-spacing:-.015em}
+  h1.hero em{font-style:italic;color:var(--accent)}
+  .hero-sub{font-size:19px;color:#3d372c;max-width:640px;margin:20px 0 26px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero-meta{font-size:13px;color:var(--muted)}
+  .video{margin:34px 0 8px;background:#000;border:3px solid var(--ink);border-radius:4px;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#241c12,#16130E 60%)}
+  .video .play{width:84px;height:84px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:30px;padding-left:6px}
+  .video p{margin-top:16px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#CFC4AC}
+  .video .dur{position:absolute;bottom:12px;right:14px;background:#000;border:1px solid #555;color:#fff;font-size:12px;padding:3px 8px;border-radius:3px}
+
+  /* ── Stats ────────────────────────────── */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--line);border-bottom:3px solid var(--line);margin:40px 0}
+  @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{padding:22px 18px;border-right:1px solid #D8CDB4}
+  .stat:last-child{border-right:none}
+  .stat .n{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:52px;line-height:1;color:var(--ink)}
+  .stat .n span{color:var(--accent)}
+  .stat .l{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+  /* ── Sections ─────────────────────────── */
+  section.blk{padding:44px 0;border-bottom:1px solid #D8CDB4}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:26px}
+  .sec-no{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:20px;color:#fff;background:var(--ink);width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;align-self:center}
+  h2.sec{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.01em}
+  h2.sec em{font-style:italic;color:var(--accent)}
+  .sec-sub{color:var(--muted);font-size:16px;max-width:620px;margin-top:6px}
+
+  /* Free class strip */
+  .freeclass{background:var(--gold);border:3px solid var(--ink);border-radius:4px;padding:30px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+  @media(max-width:700px){.freeclass{grid-template-columns:1fr}}
+  .freeclass h3{font-family:'Fraunces',Georgia,serif;font-size:30px;font-weight:900;line-height:1.1}
+  .freeclass p{margin-top:8px;font-size:15px}
+  .leadform{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:18px}
+  .leadform label{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:5px}
+  .leadform input{width:100%;border:1.5px solid #B9AC8F;border-radius:3px;padding:11px 12px;font-size:15px;margin-bottom:12px;background:#fff;font-family:inherit}
+  .fineprint{font-size:11.5px;color:var(--muted);margin-top:8px}
+
+  /* Curriculum */
+  .mods{border-top:2px solid var(--ink)}
+  .mod{display:grid;grid-template-columns:74px 1fr auto;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid #D8CDB4}
+  .mod .no{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:30px;color:var(--accent)}
+  .mod h4{font-size:17.5px;font-weight:700}
+  .mod p{font-size:14px;color:var(--muted)}
+  .mod .tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid var(--ink);padding:4px 9px;border-radius:99px;white-space:nowrap}
+
+  /* Results */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:800px){.quotes{grid-template-columns:1fr}}
+  .quote{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:22px}
+  .quote .big{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:34px;color:var(--accent)}
+  .quote p{font-size:14.5px;margin:8px 0 12px}
+  .quote .who{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .pull{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(24px,3.4vw,36px);line-height:1.2;text-align:center;padding:36px 10px 6px}
+  .pull span{color:var(--accent)}
+
+  /* Pricing / Enroll */
+  .enroll{display:grid;grid-template-columns:1fr 1fr;gap:0;border:3px solid var(--ink);border-radius:4px;overflow:hidden}
+  @media(max-width:800px){.enroll{grid-template-columns:1fr}}
+  .enroll .left{background:var(--card);padding:30px}
+  .enroll .right{background:var(--paper2);padding:30px;border-left:1px solid #D8CDB4}
+  @media(max-width:800px){.enroll .right{border-left:none;border-top:1px solid #D8CDB4}}
+  .price-big{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:56px;line-height:1}
+  .price-big s{font-size:24px;color:var(--muted);font-weight:500}
+  .incl{list-style:none;margin:18px 0}
+  .incl li{padding:7px 0 7px 26px;position:relative;font-size:15px;border-bottom:1px dashed #D8CDB4}
+  .incl li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+  .step{display:flex;gap:14px;margin-bottom:16px}
+  .step .sn{font-family:'Fraunces',Georgia,serif;font-weight:900;background:var(--accent);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+  .step h5{font-size:15.5px}
+  .step p{font-size:13.5px;color:var(--muted)}
+  .guarantee{margin-top:18px;background:#EFE6D2;border:1.5px dashed var(--ink);border-radius:4px;padding:14px 16px;font-size:13.5px}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid #D8CDB4;padding:16px 4px}
+  .faq-item h5{font-size:16.5px;display:flex;justify-content:space-between}
+  .faq-item h5 span{color:var(--accent);font-weight:900}
+  .faq-item p{font-size:14.5px;color:#3d372c;margin-top:6px;max-width:680px}
+
+  .final{background:var(--ink);color:var(--paper);text-align:center;padding:64px 28px;border-radius:4px;margin:46px 0}
+  .final h2{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(32px,5vw,54px);line-height:1.05}
+  .final h2 em{font-style:italic;color:var(--gold)}
+  .final p{color:#CFC4AC;margin:14px auto 26px;max-width:520px}
+  footer{border-top:3px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .mocknote{background:#FFF3CD;border:1.5px dashed #8a6d1a;color:#5c4a10;font-size:12.5px;padding:10px 14px;border-radius:4px;margin:18px 0;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="topline">Admissions open — <b>Batch 04</b> &nbsp;·&nbsp; Free intro class every Friday &nbsp;·&nbsp; Seats are limited</div>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-in">
+      <div class="brand">STORYFRAME<span>.</span><small>Academy — AI Video Bootcamp</small></div>
+      <nav class="main">
+        <a href="#free-class">Free Class</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#results">Results</a>
+        <a href="#faq">FAQ</a>
+        <a href="#enroll">Enroll</a>
+      </nav>
+    </div>
+    <div class="dateline"><span>Vol. 02 — The Creator Edition</span><span>Est. for Pakistan's faceless creators</span><span>Roman Urdu friendly</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+<main>
+
+  <!-- HERO -->
+  <span class="kicker">The 14-Day AI Video Bootcamp</span>
+  <h1 class="hero serif">Make videos.<br>Without a <em>camera,</em><br>a crew, or a face.</h1>
+  <p class="hero-sub">A step-by-step bootcamp that teaches you to script, generate, voice and edit AI videos — then turn that skill into faceless pages and paying clients.</p>
+  <div class="hero-cta">
+    <a class="btn" href="#enroll">Enroll Now →</a>
+    <a class="btn ghost" href="#free-class">Watch the Free Class</a>
+    <span class="hero-meta">Lifetime access · Money-back guarantee · Mobile friendly</span>
+  </div>
+
+  <div class="video">
+    <div class="play">▶</div>
+    <p>Watch — 3 minute intro video</p>
+    <span class="dur">03:00</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">10</div><div class="l">Modules, zero fluff</div></div>
+    <div class="stat"><div class="n">14<span>d</span></div><div class="l">Zero to first video</div></div>
+    <div class="stat"><div class="n">200<span>+</span></div><div class="l">Ready AI prompts included</div></div>
+    <div class="stat"><div class="n">2<span>d</span></div><div class="l">Full refund window</div></div>
+  </div>
+
+  <!-- 01 FREE CLASS -->
+  <section class="blk" id="free-class">
+    <div class="sec-head"><div class="sec-no">01</div><div><h2 class="sec serif">Start with the <em>free class</em></h2><p class="sec-sub">Not sure yet? Watch one full lesson free — see the teaching style before you spend a single rupee.</p></div></div>
+    <div class="freeclass">
+      <div>
+        <h3 class="serif">"Your First AI Video, Start to Finish" — free, 25 minutes.</h3>
+        <p>We build one complete faceless video live: idea → script → voice → visuals → edit → upload checklist. Plus the exact free-tool stack we use.</p>
+        <p style="margin-top:12px;font-weight:700">Friday · 7:00 PM PKT · Live + replay</p>
+      </div>
+      <form class="leadform" onsubmit="return false">
+        <label>Your name</label>
+        <input type="text" placeholder="e.g. Ahmed Raza">
+        <label>WhatsApp number</label>
+        <input type="tel" placeholder="03XX-XXXXXXX">
+        <button class="btn block" style="width:100%;border:none;cursor:pointer">Send Me the Free Class</button>
+        <p class="fineprint">Lead form — mock only, nothing is submitted.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 02 CURRICULUM -->
+  <section class="blk" id="curriculum">
+    <div class="sec-head"><div class="sec-no">02</div><div><h2 class="sec serif">The <em>curriculum</em></h2><p class="sec-sub">Ten chapters. Each one ends with something you actually made.</p></div></div>
+    <div class="mods">
+      <div class="mod"><div class="no">01</div><div><h4>Foundations &amp; The AI Stack</h4><p>Tools setup, accounts, and the workflow map.</p></div><span class="tag">Start here</span></div>
+      <div class="mod"><div class="no">02</div><div><h4>Prompts That Obey</h4><p>Character consistency and repeatable styles.</p></div><span class="tag">Core</span></div>
+      <div class="mod"><div class="no">03</div><div><h4>Script &amp; Voice</h4><p>Hooks, retention writing, studio voice without a mic.</p></div><span class="tag">Core</span></div>
+      <div class="mod"><div class="no">04</div><div><h4>AI Video Generation</h4><p>Scenes, motion, and fixing bad generations.</p></div><span class="tag">Core</span></div>
+      <div class="mod"><div class="no">05</div><div><h4>Edit &amp; Assembly</h4><p>Cuts, captions, sound design — the pro finish.</p></div><span class="tag">Craft</span></div>
+      <div class="mod"><div class="no">06</div><div><h4>Faceless Pages &amp; Clients</h4><p>Launch a page, price your work, land client #1.</p></div><span class="tag">Income</span></div>
+    </div>
+    <p class="fineprint" style="margin-top:12px">+ 4 more chapters in the full program: AI ads, AI influencers, product videos, scaling &amp; retainers.</p>
+  </section>
+
+  <!-- 03 RESULTS -->
+  <section class="blk" id="results">
+    <div class="sec-head"><div class="sec-no">03</div><div><h2 class="sec serif">Student <em>results</em></h2><p class="sec-sub">Placeholder stories in the style the final site will use — real ones replace these at launch.</p></div></div>
+    <div class="quotes">
+      <div class="quote"><div class="big">Rs 45K</div><p>"Pehle month mein pehla client mila. Jo seekha, wahi becha."</p><div class="who">Student A — Freelancer, Karachi</div></div>
+      <div class="quote"><div class="big">2.1M</div><p>"Ek faceless video viral ho gayi. Page usi week monetize hua."</p><div class="who">Student B — Creator, Lahore</div></div>
+      <div class="quote"><div class="big">$800</div><p>"Monthly retainer client lock ho gaya — sirf AI ads se."</p><div class="who">Student C — Freelancer, Multan</div></div>
+    </div>
+    <p class="pull serif">"Skill wohi hai jo roz istemal hoti hai — <span>farak sirf system ka hai.</span>"</p>
+  </section>
+
+  <!-- 04 ENROLL -->
+  <section class="blk" id="enroll">
+    <div class="sec-head"><div class="sec-no">04</div><div><h2 class="sec serif">Enroll in <em>Batch 04</em></h2><p class="sec-sub">One payment. Lifetime access. Three simple steps.</p></div></div>
+    <div class="enroll">
+      <div class="left">
+        <div class="price-big">Rs 2,999 <s>Rs 8,000</s></div>
+        <p style="color:var(--muted);font-size:14px;margin-top:6px">Intro price — placeholder, final price set at launch.</p>
+        <ul class="incl">
+          <li>All 10 modules, recorded — watch anytime</li>
+          <li>200+ ready-to-use AI prompt pack</li>
+          <li>Private community + mentor support</li>
+          <li>Client acquisition scripts &amp; templates</li>
+          <li>Lifetime updates included</li>
+        </ul>
+        <a class="btn block" href="#enroll">Complete Enrollment →</a>
+        <div class="guarantee"><b>2-Day Money-Back Guarantee.</b> If the bootcamp is not for you, ask within 2 days — full refund, no questions.</div>
+      </div>
+      <div class="right">
+        <div class="step"><div class="sn">1</div><div><h5>Pay the fee</h5><p>Bank transfer / mobile wallet — account details shown here at launch.</p></div></div>
+        <div class="step"><div class="sn">2</div><div><h5>Upload your screenshot</h5><p>Submit the form with your payment screenshot for verification.</p></div></div>
+        <div class="step"><div class="sn">3</div><div><h5>Get access</h5><p>Verified within 24 hours — your course invite arrives by email &amp; WhatsApp.</p></div></div>
+        <div class="step"><div class="sn">4</div><div><h5>Start Day 1</h5><p>Module 1 unlocks instantly. Your first video ships in week one.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 FAQ -->
+  <section class="blk" id="faq">
+    <div class="sec-head"><div class="sec-no">05</div><div><h2 class="sec serif">Questions, <em>answered</em></h2></div></div>
+    <div class="faq-item"><h5>I'm a complete beginner. Can I follow this? <span>+</span></h5><p>Yes — the bootcamp starts from zero, in simple Roman-Urdu-friendly language, and every lesson is practical.</p></div>
+    <div class="faq-item"><h5>Do I need a laptop or paid tools? <span>+</span></h5><p>A phone is enough to start. We teach a free-tool stack first; paid tools are optional upgrades.</p></div>
+    <div class="faq-item"><h5>Live or recorded? How long do I keep access? <span>+</span></h5><p>Recorded lessons with live support sessions — and access is lifetime, including future updates.</p></div>
+    <div class="faq-item"><h5>What if it doesn't work for me? <span>+</span></h5><p>You're covered by the 2-day full-refund guarantee. No forms, no drama.</p></div>
+  </section>
+
+  <div class="final">
+    <h2 class="serif">Your first AI video is<br><em>14 days away.</em></h2>
+    <p>Join Batch 04 today — or start free on Friday and decide after the class.</p>
+    <a class="btn" href="#enroll">Enroll Now →</a>&nbsp;&nbsp;<a class="btn" href="#free-class" style="background:var(--gold);color:var(--ink)">Join Free Class</a>
+  </div>
+
+</main>
+
+<!-- STICKY SIDE RAIL -->
+<aside class="rail">
+  <div class="rail-card">
+    <div class="k">Batch 04 — Enrolling</div>
+    <div class="rail-price">Rs 2,999<br><s>Rs 8,000</s></div>
+    <ul>
+      <li>✓ 10 modules · lifetime access</li>
+      <li>✓ Community + mentor support</li>
+      <li>✓ 200+ prompt pack free</li>
+      <li>✓ 2-day money-back guarantee</li>
+    </ul>
+    <a class="btn block" href="#enroll">Enroll Now →</a>
+    <p class="rail-note">One-time payment · No subscription</p>
+  </div>
+  <div class="rail-free">
+    <h4 class="serif">Not ready yet?</h4>
+    <p>Take the free Friday class first. 25 minutes, zero cost, full lesson.</p>
+    <a class="btn ghost block" href="#free-class" style="text-align:center">Watch Free →</a>
+  </div>
+</aside>
+
+</div><!-- /layout -->
+
+<div class="mocknote">⚠ V2 MOCK — approval stage only. Placeholder brand, price &amp; stories. No backend, no real payment details.</div>
+
+<footer>
+  <span><b class="serif" style="color:var(--ink)">STORYFRAME.</b> Academy — placeholder brand</span>
+  <span>Privacy · Terms · Refund Policy · Contact (pages in full build)</span>
+  <span>© 2026 — Mock v2</span>
+</footer>
+
+</div><!-- /wrap -->
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REELCRAFT Academy — AI Video Bootcamp (V3 Mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f4fa; --ink:#0e1222; --muted:#5b6178; --card:#ffffff;
+    --violet:#6d28d9; --violet2:#8b5cf6; --coral:#ff6b4a; --mint:#0ea47a; --amber:#f5a623; --sky:#2f9df4;
+    --grad:linear-gradient(120deg,#6d28d9,#c026d3 55%,#ff6b4a);
+    --radius:26px; --shadow:0 10px 30px rgba(14,18,34,.08),0 2px 6px rgba(14,18,34,.05);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.display{font-family:'Sora',sans-serif}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+  /* announcement + nav */
+  .announce{background:var(--grad);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:9px 12px;letter-spacing:.02em}
+  .announce b{background:rgba(255,255,255,.22);padding:2px 9px;border-radius:99px;margin-right:8px;font-size:11px;letter-spacing:.08em}
+  nav{position:sticky;top:0;z-index:50;background:rgba(243,244,250,.85);backdrop-filter:blur(12px)}
+  .navin{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Sora';font-weight:800;font-size:20px;letter-spacing:-.01em}
+  .logomark{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:17px;box-shadow:var(--shadow)}
+  .logo span em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .navlinks{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--muted)}
+  .navlinks a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;font-weight:700;font-size:15px;padding:13px 26px;border:0;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-grad{background:var(--grad);color:#fff;box-shadow:0 12px 26px rgba(150,40,200,.32)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #e2e4ef}
+  .btn-sm{padding:10px 20px;font-size:14px}
+  /* bento hero */
+  .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:26px 0 8px}
+  .tile{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px;position:relative;overflow:hidden}
+  .hero-main{grid-column:span 7;padding:42px 44px;display:flex;flex-direction:column;justify-content:center}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:#f1eafd;color:var(--violet);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:7px 13px;border-radius:99px;width:fit-content}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--coral);display:inline-block}
+  .hero-main h1{font-size:51px;line-height:1.06;letter-spacing:-.025em;font-weight:800;margin:18px 0 14px}
+  .hero-main h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-main p{font-size:17px;color:var(--muted);line-height:1.55;max-width:480px}
+  .cta-row{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+  .social-mini{display:flex;align-items:center;gap:12px;margin-top:26px}
+  .avatars{display:flex}
+  .avatars div{width:34px;height:34px;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;margin-left:-9px}
+  .avatars div:first-child{margin-left:0}
+  .social-mini p{font-size:13.5px;color:var(--muted);max-width:none}
+  .social-mini b{color:var(--ink)}
+  .stars{color:var(--amber);letter-spacing:2px;font-size:13px}
+  .video-tile{grid-column:span 5;padding:0;min-height:340px;background:linear-gradient(150deg,#1b1035,#4c1d95 55%,#9d2468);color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+  .video-tile .vmeta{padding:26px 28px}
+  .playbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%);width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:28px;color:#fff;cursor:pointer}
+  .playbtn:hover{background:rgba(255,255,255,.28)}
+  .vbadge{position:absolute;top:20px;left:20px;background:rgba(0,0,0,.38);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;backdrop-filter:blur(4px)}
+  .vdur{position:absolute;top:20px;right:20px;background:rgba(0,0,0,.38);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600}
+  .video-tile h3{font-size:22px;line-height:1.3;margin-bottom:6px}
+  .video-tile p{font-size:14px;color:rgba(255,255,255,.75)}
+  .stat{grid-column:span 3;padding:24px 26px}
+  .stat .num{font-family:'Sora';font-size:36px;font-weight:800;letter-spacing:-.02em}
+  .stat .lbl{font-size:13.5px;color:var(--muted);margin-top:3px;font-weight:500}
+  .stat.v .num{color:var(--violet)} .stat.c .num{color:var(--coral)} .stat.m .num{color:var(--mint)} .stat.s .num{color:var(--sky)}
+  .tile-free{grid-column:span 6;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:26px 30px}
+  .tile-free h3{font-size:20px;margin-bottom:5px}
+  .tile-free p{font-size:14px;color:rgba(255,255,255,.65)}
+  .tile-free .arrow{flex:none;width:52px;height:52px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:21px;color:#fff}
+  .tile-tools{grid-column:span 6;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:26px 30px}
+  .tile-tools .lbl{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:#eef0f8;border-radius:99px;padding:8px 15px;font-size:13.5px;font-weight:600}
+  /* sections */
+  section{padding:64px 0 8px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}
+  .sec-head h2{font-size:34px;letter-spacing:-.02em;font-weight:800}
+  .sec-head p{color:var(--muted);font-size:15.5px;margin-top:7px;max-width:560px;line-height:1.5}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);margin-bottom:9px}
+  /* free class */
+  .free-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+  .free-copy{background:var(--grad);color:#fff;border-radius:var(--radius);padding:38px;box-shadow:var(--shadow)}
+  .free-copy h3{font-size:27px;line-height:1.25;margin-bottom:14px}
+  .free-copy ul{list-style:none;display:grid;gap:11px;font-size:15px}
+  .free-copy li{display:flex;gap:10px;align-items:flex-start}
+  .free-copy li b{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:12px;margin-top:1px}
+  .free-form{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:38px}
+  .free-form h3{font-size:21px;margin-bottom:6px}
+  .free-form p{font-size:14px;color:var(--muted);margin-bottom:20px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+  .field input{width:100%;padding:14px 16px;border:1.5px solid #e2e4ef;border-radius:14px;font-size:15px;font-family:inherit;background:#fafbfe}
+  .free-form .btn{width:100%;justify-content:center}
+  .tiny{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+  /* curriculum */
+  .curr{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .mod{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+  .mod .mnum{font-family:'Sora';font-weight:800;font-size:14px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;margin-bottom:16px}
+  .mod h3{font-size:18.5px;margin-bottom:8px;line-height:1.3}
+  .mod p{font-size:14px;color:var(--muted);line-height:1.55}
+  .mod .meta{margin-top:15px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+  .mod.wide{grid-column:span 3;background:linear-gradient(120deg,#101828,#312e81);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .mod.wide p{color:rgba(255,255,255,.7)}
+  .mod.wide .btn{flex:none}
+  /* results */
+  .res{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .quote{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;display:flex;flex-direction:column;gap:14px}
+  .quote .stars{font-size:14px}
+  .quote p{font-size:15.5px;line-height:1.6}
+  .who{display:flex;align-items:center;gap:12px;margin-top:auto}
+  .who .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+  .who b{display:block;font-size:14.5px}
+  .who span{font-size:12.5px;color:var(--muted)}
+  .bigmetric{grid-column:span 3;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 38px;display:flex;justify-content:space-around;text-align:center;flex-wrap:wrap;gap:22px}
+  .bigmetric .num{font-family:'Sora';font-size:33px;font-weight:800}
+  .bigmetric .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+  /* pricing */
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+  .price-card{background:var(--ink);color:#fff;border-radius:30px;padding:42px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .price-card::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--grad);filter:blur(110px);opacity:.5;right:-110px;top:-110px}
+  .price-card>*{position:relative;z-index:1}
+  .price-card .was{color:rgba(255,255,255,.55);text-decoration:line-through;font-size:19px;font-weight:600}
+  .price-card .now{font-family:'Sora';font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .price-card .per{color:rgba(255,255,255,.65);font-size:14.5px;margin:6px 0 22px}
+  .price-card ul{list-style:none;display:grid;gap:11px;font-size:15px;margin-bottom:28px}
+  .price-card li{display:flex;gap:10px}
+  .price-card li::before{content:"✓";color:#4ade80;font-weight:800}
+  .price-card .btn{width:100%;justify-content:center}
+  .steps{display:grid;gap:16px}
+  .step{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px;display:flex;gap:18px;align-items:flex-start}
+  .step .n{flex:none;font-family:'Sora';font-weight:800;font-size:17px;width:46px;height:46px;border-radius:50%;background:#f1eafd;color:var(--violet);display:grid;place-items:center}
+  .step h3{font-size:17.5px;margin-bottom:5px}
+  .step p{font-size:14px;color:var(--muted);line-height:1.55}
+  .guarantee{background:#e9f9f2;border-radius:var(--radius);padding:24px 28px;display:flex;gap:16px;align-items:center}
+  .guarantee .shield{font-size:30px}
+  .guarantee h3{font-size:16.5px;margin-bottom:3px;color:#065f46}
+  .guarantee p{font-size:13.5px;color:#047857;line-height:1.5}
+  /* faq */
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  details{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:22px 26px}
+  summary{font-family:'Sora';font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::after{content:"+";font-size:22px;color:var(--violet)}
+  details p{font-size:14.5px;color:var(--muted);line-height:1.6;margin-top:11px}
+  /* final cta + footer */
+  .final{margin:64px 0 0;background:var(--grad);border-radius:34px;color:#fff;text-align:center;padding:64px 30px;box-shadow:var(--shadow)}
+  .final h2{font-size:40px;letter-spacing:-.02em;margin-bottom:13px}
+  .final p{color:rgba(255,255,255,.85);font-size:16.5px;margin-bottom:28px}
+  .final .btn{background:#fff;color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.2)}
+  footer{padding:38px 0 46px;color:var(--muted);font-size:13.5px}
+  .footin{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .footlinks{display:flex;gap:22px;font-weight:600}
+  .mocktag{position:fixed;bottom:14px;right:14px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:8px 14px;border-radius:99px;opacity:.85;z-index:99}
+  @media(max-width:900px){
+    .hero-main,.video-tile{grid-column:span 12}.stat{grid-column:span 6}.tile-free,.tile-tools{grid-column:span 12}
+    .curr,.res,.faq,.free-grid,.price-grid{grid-template-columns:1fr}
+    .mod.wide{grid-column:span 1;flex-direction:column;align-items:flex-start}.bigmetric{grid-column:span 1}
+    .hero-main h1{font-size:37px}.navlinks{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce"><b>NEW COHORT</b> Enrolment open — free starter class included with every seat</div>
+
+<nav><div class="wrap navin">
+  <a class="logo" href="#top"><span class="logomark">▶</span><span>REEL<em>CRAFT</em></span></a>
+  <div class="navlinks">
+    <a href="#free-class">Free Class</a><a href="#curriculum">Curriculum</a><a href="#results">Results</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+  </div>
+  <a class="btn btn-grad btn-sm" href="#pricing">Enroll Now</a>
+</div></nav>
+
+<div class="wrap" id="top">
+  <!-- BENTO HERO -->
+  <div class="bento">
+    <div class="tile hero-main">
+      <span class="pill"><i></i> AI Video Bootcamp · Cohort 03</span>
+      <h1>Make AI videos.<br>Build a faceless channel.<br><span class="grad">Get paid for both.</span></h1>
+      <p>A 10-day, project-based bootcamp that takes you from zero to a published faceless channel — plus the client skills to sell AI video ads. Placeholder copy for the mock.</p>
+      <div class="cta-row">
+        <a class="btn btn-grad" href="#pricing">Enroll — Rs 2,499</a>
+        <a class="btn btn-ghost" href="#free-class">▶ Watch Free Class</a>
+      </div>
+      <div class="social-mini">
+        <div class="avatars">
+          <div style="background:#6d28d9">AK</div><div style="background:#ff6b4a">DS</div><div style="background:#0ea47a">MF</div><div style="background:#2f9df4">ZR</div>
+        </div>
+        <p><span class="stars">★★★★★</span> <b>4.9/5</b> from <b>2,300+</b> placeholder learners</p>
+      </div>
+    </div>
+
+    <div class="tile video-tile">
+      <span class="vbadge">● INTRO FILM</span><span class="vdur">2:41</span>
+      <div class="playbtn">▶</div>
+      <div class="vmeta">
+        <h3>Watch: how the bootcamp works, in under 3 minutes</h3>
+        <p>Mentor walkthrough · curriculum tour · student channel tour</p>
+      </div>
+    </div>
+
+    <div class="tile stat v"><div class="num">38</div><div class="lbl">Hands-on lessons, zero fluff</div></div>
+    <div class="tile stat c"><div class="num">10</div><div class="lbl">Days from zero to published</div></div>
+    <div class="tile stat m"><div class="num">6</div><div class="lbl">Portfolio projects you ship</div></div>
+    <div class="tile stat s"><div class="num">24/7</div><div class="lbl">Community + mentor support</div></div>
+
+    <a class="tile tile-free" href="#free-class">
+      <div><h3>Start with the free class →</h3><p>One full lesson, free. See the teaching style before you pay anything.</p></div>
+      <span class="arrow">↗</span>
+    </a>
+    <div class="tile tile-tools">
+      <span class="lbl">Tools you'll master inside</span>
+      <div class="chips"><span class="chip">AI Video Gen</span><span class="chip">AI Voice</span><span class="chip">CapCut</span><span class="chip">Image Gen</span><span class="chip">Scripting AI</span><span class="chip">Captions</span></div>
+    </div>
+  </div>
+
+  <!-- FREE CLASS -->
+  <section id="free-class">
+    <div class="sec-head"><div>
+      <div class="kicker">Step 1 · Free Class</div>
+      <h2>Try a real lesson first — free</h2>
+      <p>The funnel starts here: one complete lesson from Module 1, unlocked with your name and WhatsApp. No card, no pressure.</p>
+    </div></div>
+    <div class="free-grid">
+      <div class="free-copy">
+        <h3>Inside the free class you'll:</h3>
+        <ul>
+          <li><b>1</b> See the exact faceless-channel workflow, end to end</li>
+          <li><b>2</b> Generate your first AI video scene live with the mentor</li>
+          <li><b>3</b> Get the niche shortlist our students start with</li>
+          <li><b>4</b> Watch a real student channel breakdown, numbers included</li>
+        </ul>
+      </div>
+      <div class="free-form">
+        <h3>Unlock the free class</h3>
+        <p>We send the lesson link on WhatsApp within minutes.</p>
+        <form onsubmit="return false">
+          <div class="field"><label>Your name</label><input type="text" placeholder="e.g. Ahmed Khan"></div>
+          <div class="field"><label>WhatsApp number</label><input type="tel" placeholder="03XX-XXXXXXX"></div>
+          <button class="btn btn-grad">Send Me the Free Class →</button>
+          <div class="tiny">Free forever · No spam · Unsubscribe anytime</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <section id="curriculum">
+    <div class="sec-head"><div>
+      <div class="kicker">Step 2 · Curriculum</div>
+      <h2>Six tiles. One complete skill.</h2>
+      <p>Every module ends with something published or portfolio-ready — not just watched.</p>
+    </div><a class="btn btn-dark btn-sm" href="#pricing">Get All Modules</a></div>
+    <div class="curr">
+      <div class="mod"><div class="mnum" style="background:#6d28d9">01</div><h3>Faceless Channel Foundations</h3><p>Niche selection, channel setup, and the content system behind channels that grow without a face on camera.</p><div class="meta">6 LESSONS · PROJECT: CHANNEL LIVE</div></div>
+      <div class="mod"><div class="mnum" style="background:#c026d3">02</div><h3>Scripting with AI</h3><p>Hooks, retention structure and scripts that hold viewers — the exact frameworks used in viral faceless videos.</p><div class="meta">7 LESSONS · PROJECT: 3 SCRIPTS</div></div>
+      <div class="mod"><div class="mnum" style="background:#ff6b4a">03</div><h3>AI Video Generation</h3><p>Text-to-video and image-to-video workflows, character consistency, and scene direction that looks premium.</p><div class="meta">8 LESSONS · PROJECT: FIRST VIDEO</div></div>
+      <div class="mod"><div class="mnum" style="background:#0ea47a">04</div><h3>Voice, Sound & Editing</h3><p>AI voiceovers, music, captions and the edit rhythm that turns raw clips into watchable, monetisable videos.</p><div class="meta">6 LESSONS · PROJECT: FULL EPISODE</div></div>
+      <div class="mod"><div class="mnum" style="background:#2f9df4">05</div><h3>Growth & Monetisation</h3><p>Titles, thumbnails, posting systems, and how faceless channels actually earn — ads, affiliates and sponsors.</p><div class="meta">6 LESSONS · PROJECT: 30-DAY PLAN</div></div>
+      <div class="mod"><div class="mnum" style="background:#f5a623">06</div><h3>Sell It: AI Video for Clients</h3><p>Package AI video ads as a service, price them, and pitch local + online clients with ready templates.</p><div class="meta">5 LESSONS · PROJECT: CLIENT PITCH</div></div>
+      <div class="mod wide"><div><h3 style="font-size:21px;margin-bottom:6px">+ Bonus vault included</h3><p>50+ prompt library · niche database · client pitch templates · private community access</p></div><a class="btn btn-grad" href="#pricing">Unlock Everything</a></div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <div class="sec-head"><div>
+      <div class="kicker">Step 3 · Results</div>
+      <h2>Students ship channels, not certificates</h2>
+      <p>Placeholder testimonials for the mock — to be replaced with real student stories at build stage.</p>
+    </div></div>
+    <div class="res">
+      <div class="quote"><span class="stars">★★★★★</span><p>"I published my first faceless video in week one. By day 30 the channel had its first 10k-view video — I'd never edited anything before this."</p><div class="who"><span class="av" style="background:#6d28d9">AK</span><div><b>Areeba K. (placeholder)</b><span>Student · History niche channel</span></div></div></div>
+      <div class="quote"><span class="stars">★★★★★</span><p>"The client module paid for the course. I sold two AI ad videos to a local brand in my second week using the pitch templates."</p><div class="who"><span class="av" style="background:#ff6b4a">DS</span><div><b>Daniyal S. (placeholder)</b><span>Student · Freelance AI video ads</span></div></div></div>
+      <div class="quote"><span class="stars">★★★★★</span><p>"The free class convinced me. The teaching is project-first — every lesson ends with something real on my channel, not just notes."</p><div class="who"><span class="av" style="background:#0ea47a">MF</span><div><b>Mahnoor F. (placeholder)</b><span>Student · Facts niche channel</span></div></div></div>
+      <div class="bigmetric">
+        <div><div class="num">2,300+</div><div class="lbl">Learners (placeholder)</div></div>
+        <div><div class="num">11,000+</div><div class="lbl">Videos published</div></div>
+        <div><div class="num">4.9 / 5</div><div class="lbl">Average rating</div></div>
+        <div><div class="num">87%</div><div class="lbl">Publish in week 1</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING / ENROLL -->
+  <section id="pricing">
+    <div class="sec-head"><div>
+      <div class="kicker">Step 4 · Enroll</div>
+      <h2>One price. Everything included.</h2>
+      <p>No tiers, no upsells inside. Pay once, keep access forever — here's exactly how enrolment works.</p>
+    </div></div>
+    <div class="price-grid">
+      <div class="price-card">
+        <span class="pill" style="background:rgba(255,255,255,.14);color:#fff"><i></i> Cohort 03 · Limited seats</span>
+        <div style="margin-top:22px"><span class="was">Rs 6,000</span></div>
+        <div class="now">Rs 2,499</div>
+        <div class="per">One-time payment · Lifetime access · All future updates free</div>
+        <ul>
+          <li>All 6 modules — 38 lessons, project-based</li>
+          <li>Bonus vault: prompts, niches, pitch templates</li>
+          <li>Private student community access</li>
+          <li>Mentor feedback on your projects</li>
+          <li>Certificate on completion</li>
+        </ul>
+        <a class="btn btn-grad" href="#faq">Enroll in Cohort 03 →</a>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div><h3>Pay Rs 2,499</h3><p>Bank transfer or mobile wallet — account details are shared on the enrolment form (placeholder in this mock).</p></div></div>
+        <div class="step"><span class="n">2</span><div><h3>Upload your payment screenshot</h3><p>Submit the short enrolment form with your screenshot so we can verify your seat instantly.</p></div></div>
+        <div class="step"><span class="n">3</span><div><h3>Get access on WhatsApp + email</h3><p>Verified enrolments receive course access and community invite within 24 hours.</p></div></div>
+        <div class="guarantee"><span class="shield">🛡️</span><div><h3>2-day money-back guarantee</h3><p>Start the course, watch the first modules — if it's not for you, message us within 2 days for a full refund.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head"><div>
+      <div class="kicker">Before you ask</div>
+      <h2>Quick answers</h2>
+    </div></div>
+    <div class="faq">
+      <details><summary>Do I need experience or a powerful PC?</summary><p>No. The bootcamp starts from zero and the full workflow runs on a phone or a basic laptop — every tool used is browser-based.</p></details>
+      <details><summary>Is the course live or recorded?</summary><p>Lessons are recorded so you can learn at your pace, with live community sessions and mentor feedback on projects each week.</p></details>
+      <details><summary>How do I pay and get access?</summary><p>Pay the one-time fee by bank transfer or mobile wallet, upload the screenshot on the enrolment form, and access arrives on WhatsApp + email within 24 hours of verification.</p></details>
+      <details><summary>What if it doesn't work for me?</summary><p>You're covered by the 2-day money-back guarantee — start, explore the first modules, and decide risk-free.</p></details>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="final">
+    <h2>Your first video is 10 days away.</h2>
+    <p>Join Cohort 03 today — or start free and decide after the first lesson.</p>
+    <a class="btn" href="#pricing">Enroll — Rs 2,499</a>&nbsp;&nbsp;<a class="btn" href="#free-class" style="background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)">Watch the Free Class</a>
+  </div>
+
+  <footer><div class="footin">
+    <a class="logo" style="font-size:17px" href="#top"><span class="logomark" style="width:32px;height:32px;font-size:14px">▶</span><span>REEL<em>CRAFT</em></span></a>
+    <div class="footlinks"><a href="#free-class">Free Class</a><a href="#curriculum">Curriculum</a><a href="#pricing">Enroll</a><a href="#faq">FAQ</a></div>
+    <span>© 2026 ReelCraft Academy (placeholder brand) · Privacy · Terms · Contact — placeholder links</span>
+  </div></footer>
+</div>
+
+<div class="mocktag">V3 MOCK · APPROVAL ONLY</div>
+</body>
+</html>
